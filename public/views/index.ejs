@@ -1,0 +1,18 @@
+<%- include('partials/header', { pageTitle: 'Events' }) %>
+<h1>Upcoming Club Events</h1>
+<p>Click on an event to sign up!</p>
+
+<% if (!events.length) { %>
+  <div class="empty card">No upcoming events yet. Check back soon!</div>
+<% } %>
+
+<div>
+  <% events.forEach(e => { %>
+    <a class="card event-card" href="/events/<%= e.id %>">
+      <h2><%= e.title %></h2>
+      <p class="meta">Club: <%= e.club_name %><br>When: <%= fmtDate(e.starts_at) %><% if (e.location) { %><br>Where: <%= e.location %><% } %></p>
+      <%- include('partials/seats', { e }) %>
+    </a>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('../partials/header', { pageTitle: 'Dashboard' }) %>
+<h1><%= club.name %> - Admin Dashboard</h1>
+<p><a class="btn" href="/admin/events/new">+ New event</a></p>
+
+<div class="card">
+  <b>Total events:</b> <%= totals.events %> |
+  <b>Confirmed:</b> <%= totals.confirmed %> |
+  <b>Pending:</b> <%= totals.pending %> |
+  <b>Full events:</b> <%= totals.full %>
+</div>
+
+<% if (!events.length) { %>
+  <div class="card empty">No events yet. <a href="/admin/events/new">Create your first one →</a></div>
+<% } else { %>
+<div class="card table-card">
+  <table>
+    <thead><tr><th>Event</th><th>When</th><th>Confirmed</th><th>Pending</th><th>Seats</th><th></th></tr></thead>
+    <tbody>
+    <% events.forEach(e => { const past = new Date(e.starts_at) < new Date(); %>
+      <tr class="<%= past ? 'past' : '' %>">
+        <td><a href="/admin/events/<%= e.id %>"><b><%= e.title %></b></a><% if (past) { %> (past)<% } %></td>
+        <td><%= fmtDate(e.starts_at) %></td>
+        <td><%= e.confirmed_count %></td>
+        <td><%= e.pending_count %></td>
+        <td class="seat-cell"><%- include('../partials/seats', { e }) %></td>
+        <td><a href="/admin/events/<%= e.id %>/export.csv" >Download CSV</a></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

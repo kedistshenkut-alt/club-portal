@@ -1,0 +1,62 @@
+<%- include('../partials/header', { pageTitle: event.title }) %>
+<a href="/admin" class="back">← Dashboard</a>
+<h1><%= event.title %></h1>
+<p class="muted">When: <%= fmtDate(event.starts_at) %><% if (event.location) { %> | Where: <%= event.location %><% } %></p>
+<div class="actions">
+    <a class="btn secondary" href="/admin/events/<%= event.id %>/edit">Edit</a>
+    <form method="post" action="/admin/events/<%= event.id %>/delete" class="inline"
+          onsubmit="return confirm('Delete this event and all its registrations?')">
+      <button class="btn danger">Delete</button>
+    </form>
+</div>
+
+<div class="card">
+  <b>Confirmed:</b> <%= event.confirmed_count %> |
+  <b>Pending:</b> <%= event.pending_count %> |
+  <b>Seats left:</b> <%= Math.max(0, event.seat_limit - event.seats_taken) %> |
+  <b>Seat limit:</b> <%= event.seat_limit %>
+  <%- include('../partials/seats', { e: event }) %>
+</div>
+
+<div class="card share">
+  <span>Share with students:</span>
+  <input readonly value="<%= publicLink %>" onclick="this.select()">
+</div>
+
+<h2>Registrations (<%= registrations.length %>)</h2>
+<div class="actions">
+    <a class="btn secondary" href="/admin/events/<%= event.id %>/export.csv?status=confirmed">Download CSV (confirmed only)</a>
+    <a class="btn" href="/admin/events/<%= event.id %>/export.csv">Download CSV (everyone)</a>
+</div>
+
+<% if (!registrations.length) { %>
+  <div class="card empty">No sign-ups yet.</div>
+<% } else { %>
+<div class="card table-card">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Status</th><th>Signed up</th><th></th></tr></thead>
+    <tbody>
+    <% registrations.forEach(r => { %>
+      <tr>
+        <td><%= r.student_name %></td>
+        <td><%= r.email %></td>
+        <td><%= r.grade || '—' %></td>
+        <td>
+          <% if (r.status === 'confirmed') { %><span style="color:green">Confirmed</span>
+          <% } else if (r.still_valid) { %><span style="color:orange">Pending</span>
+          <% } else { %><span style="color:gray">Expired</span><% } %>
+        </td>
+        <td><%= fmtDate(r.created_at) %></td>
+        <td>
+          <form method="post" action="/admin/registrations/<%= r.id %>/delete" class="inline"
+                onsubmit="return confirm('Remove this student from the event?')">
+            <button class="link danger-text">Remove</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,5 @@
+<% let left = e.seat_limit - e.seats_taken; if (left < 0) left = 0; %>
+<div class="seats <%= left == 0 ? 'seats-full' : '' %>">
+  <progress value="<%= e.seats_taken %>" max="<%= e.seat_limit %>"></progress>
+  <small><% if (left == 0) { %>FULL<% } else { %>Seats: <%= e.seats_taken %> / <%= e.seat_limit %><% } %></small>
+</div>

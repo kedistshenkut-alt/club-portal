@@ -1,0 +1,19 @@
+<%- include('../partials/header', { pageTitle: editing ? 'Edit event' : 'New event' }) %>
+<a href="<%= editing ? '/admin/events/' + editing.id : '/admin' %>" class="back">← Back</a>
+<section class="card narrow">
+  <h1><%= editing ? 'Edit event' : 'New event' %></h1>
+  <% if (errors.length) { %>
+    <div class="errors"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div>
+  <% } %>
+  <form method="post" action="<%= editing ? '/admin/events/' + editing.id + '/edit' : '/admin/events' %>">
+    <label>Title <input name="title" required minlength="3" value="<%= form.title || '' %>"></label>
+    <label>Description <textarea name="description" rows="4"><%= form.description || '' %></textarea></label>
+    <label>Location <input name="location" value="<%= form.location || '' %>" placeholder="Room 204"></label>
+    <div class="row">
+      <label>Date &amp; time <input type="datetime-local" name="starts_at" required value="<%= form.starts_at || '' %>"></label>
+      <label>Seat limit <input type="number" name="seat_limit" min="1" max="10000" required value="<%= form.seat_limit || '' %>"></label>
+    </div>
+    <button class="btn"><%= editing ? 'Save changes' : 'Create event' %></button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

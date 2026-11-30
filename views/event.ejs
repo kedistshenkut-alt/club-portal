@@ -1,0 +1,44 @@
+<%- include('partials/header', { pageTitle: event.title }) %>
+<% const full = event.seats_taken >= event.seat_limit;
+   const past = new Date(event.starts_at) < new Date(); %>
+<a href="/" class="back">← All events</a>
+<div>
+  <section class="card">
+    <h1><%= event.title %></h1>
+    <p class="meta">Club: <%= event.club_name %><br>When: <%= fmtDate(event.starts_at) %><% if (event.location) { %><br>Where: <%= event.location %><% } %></p>
+    <% if (event.description) { %><p class="desc"><%= event.description %></p><% } %>
+    <%- include('partials/seats', { e: event }) %>
+  </section>
+
+  <section class="card">
+    <h2>Sign up</h2>
+    <% if (past) { %>
+      <p class="muted">This event has already happened.</p>
+    <% } else if (full) { %>
+      <p class="muted">Sorry, this event is full.</p>
+    <% } else { %>
+      <% if (errors.length) { %>
+        <div class="errors"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div>
+      <% } %>
+      <form method="post" action="/events/<%= event.id %>/register">
+        <label>Full name
+          <input name="student_name" required minlength="2" maxlength="100" value="<%= form.student_name || '' %>">
+        </label>
+        <label>Email
+          <input type="email" name="email" required value="<%= form.email || '' %>">
+        </label>
+        <label>Grade <span class="muted">(optional)</span>
+          <select name="grade">
+            <option value="">—</option>
+            <% ['9','10','11','12'].forEach(g => { %>
+              <option <%= form.grade === g ? 'selected' : '' %>><%= g %></option>
+            <% }) %>
+          </select>
+        </label>
+        <button class="btn">Register</button>
+        <p class="muted small">We'll email you a link to confirm your seat.</p>
+      </form>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/footer') %>

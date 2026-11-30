@@ -1,0 +1,14 @@
+<%- include('partials/header', { pageTitle: title }) %>
+<section class="card result">
+  <div class="big-icon"><%= icon %></div>
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <% if (demoLink) { %>
+    <div class="demo">
+      <strong>Demo mode:</strong> email isn't set up yet, so here's the link the student would get:<br>
+      <a href="<%= demoLink %>"><%= demoLink %></a>
+    </div>
+  <% } %>
+  <% if (link) { %><a class="btn" href="<%= link %>"><%= linkText %></a><% } %>
+</section>
+<%- include('partials/footer') %>

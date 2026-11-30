@@ -1,0 +1,212 @@
+/* my styles */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f4f8;
+  margin: 0;
+  color: #222;
+}
+
+.topbar {
+  background-color: #2b6cb0;
+  padding: 12px 0;
+  margin-bottom: 20px;
+}
+.topbar a, .topbar button.link {
+  color: white;
+}
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+nav a, nav form {
+  margin-left: 15px;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+a {
+  color: #2b6cb0;
+}
+
+h1 {
+  color: #2b6cb0;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.narrow {
+  max-width: 400px;
+  margin: 0 auto 15px auto;
+}
+
+.event-card {
+  display: block;
+  color: #222;
+  text-decoration: none;
+}
+.event-card:hover {
+  background-color: #f7fbff;
+}
+
+.tag {
+  font-size: 13px;
+  color: gray;
+}
+
+.meta, .muted {
+  color: gray;
+}
+.small {
+  font-size: 13px;
+}
+
+/* seats */
+progress {
+  width: 100%;
+  height: 14px;
+}
+.seats small {
+  display: block;
+}
+.seats-full small {
+  color: red;
+  font-weight: bold;
+}
+
+/* forms */
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  margin-top: 3px;
+  border: 1px solid #aaa;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.btn, button {
+  background-color: #2b6cb0;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover {
+  background-color: #1e4e80;
+}
+.btn.secondary {
+  background-color: gray;
+}
+.btn.danger {
+  background-color: red;
+}
+button.link {
+  background: none;
+  padding: 0;
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+.danger-text {
+  color: red !important;
+}
+form.inline {
+  display: inline;
+}
+
+.errors {
+  background-color: #ffdddd;
+  color: red;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.flash {
+  background-color: #ddffdd;
+  color: green;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+.demo {
+  background-color: lightyellow;
+  border: 1px dashed orange;
+  padding: 10px;
+  margin: 10px 0;
+  word-break: break-all;
+}
+
+.result {
+  text-align: center;
+}
+.big-icon {
+  font-size: 40px;
+}
+
+/* tables */
+.table-card {
+  overflow-x: auto;
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color: #2b6cb0;
+  color: white;
+}
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+tr.past {
+  color: gray;
+}
+
+.page-head {
+  margin-bottom: 10px;
+}
+.actions {
+  margin: 10px 0;
+}
+.share input {
+  margin-top: 5px;
+}
+
+.footer {
+  text-align: center;
+  color: gray;
+  font-size: 13px;
+  padding: 30px 0;
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .topbar-inner {
+    flex-direction: column;
+  }
+}

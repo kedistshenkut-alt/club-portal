@@ -1,0 +1,19 @@
+<%- include('../partials/header', { pageTitle: 'Create club' }) %>
+<section class="card narrow">
+  <h1>Create a club account</h1>
+  <% if (errors.length) { %>
+    <div class="errors"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div>
+  <% } %>
+  <form method="post" action="/admin/signup">
+    <label>Club name <input name="name" required value="<%= form.name || '' %>" placeholder="Robotics Club"></label>
+    <label>Leader email <input type="email" name="email" required value="<%= form.email || '' %>"></label>
+    <label>Password <input type="password" name="password" required minlength="8"></label>
+    <label>Confirm password <input type="password" name="password2" required minlength="8"></label>
+    <% if (needsCode) { %>
+      <label>School signup code <input name="code" required></label>
+    <% } %>
+    <button class="btn">Create account</button>
+  </form>
+  <p class="muted small">Already have one? <a href="/admin/login">Log in</a></p>
+</section>
+<%- include('../partials/footer') %>

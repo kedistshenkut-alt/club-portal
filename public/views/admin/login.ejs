@@ -1,0 +1,12 @@
+<%- include('../partials/header', { pageTitle: 'Log in' }) %>
+<section class="card narrow">
+  <h1>Club leader log in</h1>
+  <% if (error) { %><div class="errors"><%= error %></div><% } %>
+  <form method="post" action="/admin/login">
+    <label>Email <input type="email" name="email" required value="<%= email %>"></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button class="btn">Log in</button>
+  </form>
+  <p class="muted small">New club? <a href="/admin/signup">Create an account</a></p>
+</section>
+<%- include('../partials/footer') %>
